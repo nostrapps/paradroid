@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Paradroid</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Paradroid</h1>
+      <div class="stats">
+        <div class="stat-box droid-display">
+          <span class="label">Droid</span>
+          <span class="value" id="droid-id">001</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Energy</span>
+          <span class="value" id="energy">100</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Score</span>
+          <span class="value" id="score">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">Deck</span>
+          <span class="value" id="deck">1</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="game-wrapper">
+      <canvas id="game-canvas"></canvas>
+      <div class="game-message" id="game-message">
+        <p id="message-text">Game Over!</p>
+        <button id="play-again">Play Again</button>
+      </div>
+    </div>
+
+    <div class="alert-bar" id="alert-bar">
+      <span>ALERT: <span id="alert-level">GREEN</span></span>
+      <span>Droids: <span id="droids-remaining">0</span></span>
+      <span>Best: <span id="best">0</span></span>
+    </div>
+
+    <!-- Mobile controls -->
+    <div class="mobile-controls">
+      <div class="control-row">
+        <button class="control-btn" id="btn-up">^</button>
+      </div>
+      <div class="control-row">
+        <button class="control-btn" id="btn-left">&lt;</button>
+        <button class="control-btn fire-btn" id="btn-fire">*</button>
+        <button class="control-btn" id="btn-right">&gt;</button>
+      </div>
+      <div class="control-row">
+        <button class="control-btn" id="btn-down">v</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="new-game">New Game</button>
+      <button id="login-btn">Login</button>
+    </div>
+
+    <div class="leaderboard">
+      <h3>Leaderboard</h3>
+      <button id="refresh-leaderboard" class="refresh-btn">Refresh</button>
+      <ul id="leaderboard-list">
+        <li class="loading">Loading...</li>
+      </ul>
+    </div>
+
+    <footer>
+      <p>Powered by <a href="https://nostrcg.github.io/did-nostr/" target="_blank">did:nostr</a></p>
+    </footer>
+  </div>
+
+  <!-- Transfer Minigame Modal -->
+  <div class="modal" id="transfer-modal">
+    <div class="transfer-game">
+      <div class="transfer-header">
+        <span class="your-droid" id="your-droid">001</span>
+        <span>VS</span>
+        <span class="enemy-droid" id="enemy-droid">247</span>
+      </div>
+      <canvas id="transfer-canvas"></canvas>
+      <div class="transfer-status">
+        <div class="your-score">YOU: <span id="your-lights">0</span></div>
+        <div class="timer" id="transfer-timer">5.0</div>
+        <div class="enemy-score">ENEMY: <span id="enemy-lights">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="login-modal">
+    <div class="modal-content">
+      <h2>Login with Nostr</h2>
+      <div class="login-options">
+        <button id="login-extension" class="login-option">
+          <span class="icon">🔐</span>
+          <span class="text">Browser Extension</span>
+          <span class="desc">Use nos2x, Alby, etc.</span>
+        </button>
+        <div class="divider"><span>or</span></div>
+        <div class="privkey-login">
+          <input type="password" id="privkey-input" placeholder="Enter private key (hex or nsec)">
+          <button id="login-privkey">Login</button>
+        </div>
+      </div>
+      <button class="close-modal" id="close-modal">Cancel</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
